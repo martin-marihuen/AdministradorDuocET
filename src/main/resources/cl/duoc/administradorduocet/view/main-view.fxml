@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/27" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.administradorduocet.controller.MainController">
+    <top>
+        <VBox spacing="8">
+            <padding>
+                <Insets top="12" right="12" bottom="12" left="12"/>
+            </padding>
+            <Label text="Administrador Duoc ET - Control de Computadores" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <TextField fx:id="txtCodigo" promptText="Código (ej. PC-01)"/>
+                <TextField fx:id="txtUbicacion" promptText="Ubicación"/>
+                <ComboBox fx:id="cmbTipo"/>
+                <TextField fx:id="txtAtributoExtra" promptText="Sala o Área"/>
+            </HBox>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <CheckBox fx:id="chkBloqueado" text="Bloqueado"/>
+                <ComboBox fx:id="cmbMotivo"/>
+                <Button fx:id="btnAgregar" text="Agregar" onAction="#onAgregar"/>
+                <Button fx:id="btnActualizar" text="Actualizar" onAction="#onActualizar"/>
+                <Button fx:id="btnEliminar" text="Eliminar" onAction="#onEliminar"/>
+                <Button fx:id="btnLimpiar" text="Limpiar" onAction="#onLimpiar"/>
+            </HBox>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <TextField fx:id="txtBuscar" promptText="Filtrar por código, ubicación, estado o motivo..."/>
+                <ComboBox fx:id="cmbFiltroMotivo"/>
+            </HBox>
+            <Label fx:id="lblEstado" text="Listo"/>
+        </VBox>
+    </top>
+    <center>
+        <TableView fx:id="tblComputadores">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="55"/>
+                <TableColumn fx:id="colCodigo" text="Código" prefWidth="110"/>
+                <TableColumn fx:id="colUbicacion" text="Ubicación" prefWidth="170"/>
+                <TableColumn fx:id="colTipo" text="Tipo" prefWidth="130"/>
+                <TableColumn fx:id="colEstado" text="Estado" prefWidth="125"/>
+                <TableColumn fx:id="colMotivo" text="Motivo Bloqueo" prefWidth="175"/>
+            </columns>
+        </TableView>
+    </center>
+</BorderPane>
